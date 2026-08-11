@@ -1,11 +1,22 @@
 package dev.rm20.tiltify.api
 
+import dev.rm20.tiltify.Tiltify.Companion.httpClient
+import dev.rm20.tiltify.api.models.CampaignData
+import dev.rm20.tiltify.api.models.CampaignMilestone
 import dev.rm20.tiltify.database.DonationData
 import dev.rm20.tiltify.database.DonorProfile
 import dev.rm20.tiltify.database.TiltifyDonationsDatabase
+import dev.rm20.tiltify.tiltifyAPI.http.TiltifyHttpClient
+import dev.rm20.tiltify.tiltifyAPI.http.endpoints.CampaignApi
 import java.util.UUID
+import java.util.concurrent.CompletableFuture
 
-class TiltifyProvider(private val database: TiltifyDonationsDatabase) : TiltifyAPI {
+class TiltifyProvider(
+    private val database: TiltifyDonationsDatabase,
+    private val httpClient: TiltifyHttpClient
+) : TiltifyAPI {
+
+    private val campaignApi = CampaignApi(httpClient)
 
     override fun getDonorProfile(emailOrName: String): DonorProfile? {
         return database.getDonorProfileByEmail(emailOrName)
@@ -29,5 +40,13 @@ class TiltifyProvider(private val database: TiltifyDonationsDatabase) : TiltifyA
             donation.reward?.rewardId == rewardId ||
                     donation.reward?.claims?.any { claim -> claim.rewardId == rewardId } == true
         }
+    }
+
+    override fun getCampaign(campaignId: String): CompletableFuture<CampaignData> {
+        return campaignApi.getCampaign(campaignId)
+    }
+
+    override fun getCampaignMilestones(campaignId: String): CompletableFuture<List<CampaignMilestone>> {
+        return campaignApi.getCampaignMilestones(campaignId)
     }
 }

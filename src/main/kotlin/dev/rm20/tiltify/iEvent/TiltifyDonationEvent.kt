@@ -6,7 +6,7 @@ import dev.rm20.tiltify.models.*
 data class TiltifyDonationEvent(
     val id: String = "",
     val donor: DonorInfo = DonorInfo(),
-    val amount: DonationAmount = DonationAmount(),
+    val amount: MoneyAmount = MoneyAmount(),
     val context: CampaignContext = CampaignContext(),
     val reward: RewardInfo = RewardInfo(),
     val poll: PollInfo = PollInfo(),

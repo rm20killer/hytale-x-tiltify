@@ -49,7 +49,7 @@ data class DonorInfo(
  * @property value
  * @property currency
  */
-data class DonationAmount(
+data class MoneyAmount(
     val value: Double = 0.0,
     val currency: String = "USD"
 )

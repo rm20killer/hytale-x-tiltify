@@ -9,9 +9,10 @@ import dev.rm20.tiltify.config.TiltifyConfig
 import dev.rm20.tiltify.api.TiltifyAPI
 import dev.rm20.tiltify.api.TiltifyProvider
 import dev.rm20.tiltify.database.TiltifyDonationsDatabase
-import dev.rm20.tiltify.tiltifyAPI.SubscribeManager.subscribeToTiltify
-import dev.rm20.tiltify.tiltifyAPI.SubscribeManager.unsubscribeFromTiltify
-import dev.rm20.tiltify.tiltifyAPI.TiltifyWebhook
+import dev.rm20.tiltify.tiltifyAPI.http.TiltifyHttpClient
+import dev.rm20.tiltify.tiltifyAPI.webhook.SubscribeManager.subscribeToTiltify
+import dev.rm20.tiltify.tiltifyAPI.webhook.SubscribeManager.unsubscribeFromTiltify
+import dev.rm20.tiltify.tiltifyAPI.webhook.TiltifyWebhook
 import java.io.IOException
 import java.net.InetSocketAddress
 import java.net.http.HttpClient
@@ -28,9 +29,14 @@ class Tiltify(init: JavaPluginInit) : JavaPlugin(init) {
     lateinit var database: TiltifyDonationsDatabase
         private set
 
+    val httpClient = TiltifyHttpClient(
+        clientId = config.clientId,
+        clientSecret = config.clientSecret
+    )
+
     private var httpServer: HttpServer? = null
 
-    val api: TiltifyAPI by lazy { TiltifyProvider(database) }
+    val api: TiltifyAPI by lazy { TiltifyProvider(database,httpClient) }
     companion object {
         @JvmStatic
         lateinit var instance: Tiltify

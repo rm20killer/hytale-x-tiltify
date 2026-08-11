@@ -57,8 +57,6 @@ dependencies {
     implementation("org.xerial:sqlite-jdbc:3.45.1.0")
     implementation("org.slf4j:slf4j-simple:2.0.12")
     implementation("com.github.rm20killer:CodecAnnotation:1.0.0")
-    implementation("org.projectlombok:lombok:1.18.46")
-    annotationProcessor("org.projectlombok:lombok:1.18.46")
 }
 sourceSets {
     main {

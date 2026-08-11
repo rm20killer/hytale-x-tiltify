@@ -1,4 +1,4 @@
-package dev.rm20.tiltify.tiltifyAPI
+package dev.rm20.tiltify.tiltifyAPI.webhook
 
 import dev.rm20.tiltify.Tiltify
 import dev.rm20.tiltify.Tiltify.Companion.LOGGER

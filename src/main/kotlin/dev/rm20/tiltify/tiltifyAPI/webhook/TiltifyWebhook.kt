@@ -1,4 +1,4 @@
-package dev.rm20.tiltify.tiltifyAPI
+package dev.rm20.tiltify.tiltifyAPI.webhook
 
 import com.hypixel.hytale.server.core.HytaleServer
 import com.sun.net.httpserver.HttpExchange
@@ -101,7 +101,7 @@ class TiltifyWebhook {
             val amountObj = dataObj.optJSONObject("amount")
             val amountValue = amountObj?.optNullableString("value")?.toDoubleOrNull() ?: 0.0
             val currency = amountObj?.optNullableString("currency") ?: "USD"
-            val donationAmount = DonationAmount(value = amountValue, currency = currency)
+            val donationAmount = MoneyAmount(value = amountValue, currency = currency)
 
             val rewardClaimsList = mutableListOf<RewardClaim>()
             val claimsArray = dataObj.optJSONArray("reward_claims")

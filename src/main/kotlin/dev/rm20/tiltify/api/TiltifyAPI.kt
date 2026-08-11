@@ -1,8 +1,11 @@
 package dev.rm20.tiltify.api
 
+import dev.rm20.tiltify.api.models.CampaignData
+import dev.rm20.tiltify.api.models.CampaignMilestone
 import dev.rm20.tiltify.database.DonationData
 import dev.rm20.tiltify.database.DonorProfile
 import java.util.UUID
+import java.util.concurrent.CompletableFuture
 
 
 interface TiltifyAPI {
@@ -39,11 +42,20 @@ interface TiltifyAPI {
     fun getDonationsByUuid(uuid: UUID): List<DonationData>
 
     /**
-     * Checks whether a player has claimed or purchased a specific reward ID.
+     * Checks whether a player has purchased a specific reward ID.
      *
      * @param uuid
      * @param rewardId the reward id
      * @return `true` if the condition holds, `false` otherwise
      */
     fun hasPlayerPurchasedReward(uuid: UUID, rewardId: String): Boolean
+
+
+
+    // API
+
+
+    fun getCampaign(campaignId: String): CompletableFuture<CampaignData>
+
+    fun getCampaignMilestones(campaignId: String): CompletableFuture<List<CampaignMilestone>>
 }
